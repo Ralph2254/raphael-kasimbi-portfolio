@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Raphael Kasimbi | Journalist • Videographer • Photographer</title>
+
+  <meta name="description"
+        content="Portfolio of Raphael Kasimbi, a journalist, videographer and photographer specializing in visual storytelling, video production, photography and digital content.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #222;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #d71920;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ddd;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #d71920;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, #050505 25%, rgba(5,5,5,0.75), rgba(5,5,5,0.2)),
+        #111;
+    }
+
+    .hero-image {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 55%;
+      height: 100%;
+      background: #171717;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .hero-content {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+      padding: 120px 25px 70px;
+    }
+
+    .eyebrow {
+      color: #d71920;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(55px, 9vw, 110px);
+      line-height: 0.9;
+      max-width: 850px;
+      text-transform: uppercase;
+      letter-spacing: -4px;
+    }
+
+    .hero h1 span {
+      color: #d71920;
+    }
+
+    .hero-description {
+      max-width: 600px;
+      margin-top: 30px;
+      color: #bbb;
+      font-size: 18px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 35px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border: 1px solid #d71920;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #d71920;
+    }
+
+    .btn-primary:hover {
+      background: #a80f15;
+    }
+
+    .btn-secondary:hover {
+      background: #ffffff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    /* GENERAL */
+
+    section {
+      padding: 100px 25px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-heading {
+      margin-bottom: 50px;
+    }
+
+    .section-number {
+      color: #d71920;
+      font-weight: bold;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(40px, 6vw, 70px);
+      line-height: 1;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .section-heading p {
+      max-width: 650px;
+      color: #999;
+      margin-top: 20px;
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: #f3f3f3;
+      color: #111;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-photo {
+      min-height: 500px;
+      background: #ddd;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #777;
+    }
+
+    .about-text h3 {
+      font-size: 35px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .skill {
+      border: 1px solid #bbb;
+      padding: 9px 14px;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    /* WORK */
+
+    .work {
+      background: #0a0a0a;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .work-card {
+      background: #151515;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .work-image {
+      height: 330px;
+      background: #202020;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #666;
+      transition: 0.4s;
+    }
+
+    .work-card:hover .work-image {
+      transform: scale(1.03);
+    }
+
+    .work-info {
+      padding: 22px;
+    }
+
+    .work-info small {
+      color: #d71920;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .work-info h3 {
+      margin-top: 8px;
+      font-size: 24px;
+    }
+
+    .work-info p {
+      color: #888;
+      margin-top: 8px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: #151515;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #333;
+    }
+
+    .service {
+      background: #151515;
+      padding: 40px 30px;
+      min-height: 250px;
+    }
+
+    .service-number {
+      color: #d71920;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .service h3 {
+      font-size: 25px;
+      margin: 30px 0 15px;
+    }
+
+    .service p {
+      color: #888;
+    }
+
+    /* EXPERIENCE */
+
+    .experience {
+      background: #f3f3f3;
+      color: #111;
+    }
+
+    .experience-item {
+      border-top: 1px solid #bbb;
+      padding: 30px 0;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+    }
+
+    .experience-date {
+      color: #d71920;
+      font-weight: bold;
+    }
+
+    .experience-item h3 {
+      font-size: 27px;
+    }
+
+    .experience-item p {
+      color: #555;
+      margin-top: 8px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: #d71920;
+    }
+
+    .contact h2 {
+      font-size: clamp(45px, 7vw, 90px);
+      line-height: 0.95;
+      text-transform: uppercase;
+      max-width: 900px;
+    }
+
+    .contact p {
+      margin-top: 25px;
+      max-width: 600px;
+    }
+
+    .contact-links {
+      margin-top: 35px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      background: #000;
+      padding: 15px 22px;
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #050505;
+      padding: 30px 25px;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 90vh;
+      }
+
+      .hero-image {
+        width: 100%;
+        opacity: 0.25;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .about-grid,
+      .work-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo {
+        min-height: 350px;
+      }
+
+      .experience-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .footer-container {
+        flex-direction: column;
+      }
+
+      section {
+        padding: 75px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+    <div class="nav-container">
+
+      <a href="#home" class="logo">
+        RAPHAEL<span>.</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero" id="home">
+
+    <div class="hero-image">
+      YOUR PROFILE PHOTO
+    </div>
+
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        Journalist • Videographer • Photographer
+      </div>
+
+      <h1>
+        Stories<br>
+        Through<br>
+        <span>Vision.</span>
+      </h1>
+
+      <p class="hero-description">
+        I am Raphael Kasimbi, a journalist and visual storyteller
+        passionate about turning real-life stories into compelling
+        photography, video and digital content.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#work" class="btn btn-primary">
+          View My Work
+        </a>
+
+        <a href="#contact" class="btn btn-secondary">
+          Contact Me
+        </a>
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-number">01 — ABOUT</div>
+
+        <h2>
+          The Person<br>
+          Behind The Lens
+        </h2>
+
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-photo">
+          YOUR PHOTO HERE
+        </div>
+
+        <div class="about-text">
+
+          <h3>
+            Journalist. Creator. Storyteller.
+          </h3>
+
+          <p>
+            I am a journalist by profession with practical experience
+            in television and radio production, video editing,
+            photography, graphic design and digital storytelling.
+          </p>
+
+          <p>
+            My approach combines journalism with visual creativity
+            to produce content that informs, connects and engages
+            audiences.
+          </p>
+
+          <p>
+            I am particularly interested in human-interest stories,
+            current affairs, digital media and visual storytelling.
+          </p>
+
+          <div class="skills">
+
+            <span class="skill">Journalism</span>
+            <span class="skill">Videography</span>
+            <span class="skill">Photography</span>
+            <span class="skill">Video Editing</span>
+            <span class="skill">Graphic Design</span>
+            <span class="skill">Writing</span>
+            <span class="skill">Voiceover</span>
+            <span class="skill">Copywriting</span>
+            <span class="skill">TV Production</span>
+            <span class="skill">Radio Production</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WORK -->
+
+  <section class="work" id="work">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-number">02 — SELECTED WORK</div>
+
+        <h2>
+          Stories<br>
+          I've Told
+        </h2>
+
+        <p>
+          A selection of my journalism, photography, video and
+          creative production work.
+        </p>
+
+      </div>
+
+
+      <div class="work-grid">
+
+        <!-- PROJECT 1 -->
+
+        <div class="work-card">
+
+          <div class="work-image">
+            PROJECT IMAGE / VIDEO
+          </div>
+
+          <div class="work-info">
+
+            <small>Journalism</small>
+
+            <h3>
+              Project One
+            </h3>
+
+            <p>
+              Add a short description of this story or production here.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- PROJECT 2 -->
+
+        <div class="work-card">
+
+          <div class="work-image">
+            PROJECT IMAGE / VIDEO
+          </div>
+
+          <div class="work-info">
+
+            <small>Videography</small>
+
+            <h3>
+              Project Two
+            </h3>
+
+            <p>
+              Add a short description of this production here.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- PROJECT 3 -->
+
+        <div class="work-card">
+
+          <div class="work-image">
+            PROJECT IMAGE / VIDEO
+          </div>
+
+          <div class="work-info">
+
+            <small>Photography</small>
+
+            <h3>
+              Project Three
+            </h3>
+
+            <p>
+              Add a short description of this photography project here.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- PROJECT 4 -->
+
+        <div class="work-card">
+
+          <div class="work-image">
+            PROJECT IMAGE / VIDEO
+          </div>
+
+          <div class="work-info">
+
+            <small>Digital Media</small>
+
+            <h3>
+              Project Four
+            </h3>
+
+            <p>
+              Add a short description of this digital production here.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SERVICES -->
+
+  <section class="services" id="services">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-number">03 — WHAT I DO</div>
+
+        <h2>
+          Skills &<br>
+          Services
+        </h2>
+
+      </div>
+
+
+      <div class="services-grid">
+
+        <div class="service">
+
+          <div class="service-number">01</div>
+
+          <h3>Journalism</h3>
+
+          <p>
+            Researching, reporting and producing informative stories
+            for television, radio and digital platforms.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="service-number">02</div>
+
+          <h3>Videography</h3>
+
+          <p>
+            Shooting and producing engaging visual content,
+            interviews, documentaries and social media videos.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="service-number">03</div>
+
+          <h3>Photography</h3>
+
+          <p>
+            Capturing people, events, environments and stories
+            through professional photography.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="service-number">04</div>
+
+          <h3>Video Editing</h3>
+
+          <p>
+            Turning raw footage into polished, engaging and
+            professional video productions.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="service-number">05</div>
+
+          <h3>Graphic Design</h3>
+
+          <p>
+            Creating visual communication materials for brands,
+            organizations and digital platforms.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="service-number">06</div>
+
+          <h3>Digital Content</h3>
+
+          <p>
+            Creating social media content designed to communicate
+            stories and connect with audiences.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- EXPERIENCE -->
+
+  <section class="experience" id="experience">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-number">04 — EXPERIENCE</div>
+
+        <h2>
+          My Journey
+        </h2>
+
+      </div>
+
+
+      <div class="experience-item">
+
+        <div class="experience-date">
+          2023 — 2024
+        </div>
+
+        <div>
+
+          <h3>
+            Video Editor — Mutongoi TV & Radio
+          </h3>
+
+          <p>
+            Worked under Weru Services, contributing to video editing,
+            television production and editorial content.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="experience-item">
+
+        <div class="experience-date">
+          EDUCATION
+        </div>
+
+        <div>
+
+          <h3>
+            Journalism & Mass Communication
+          </h3>
+
+          <p>
+            Jomo Kenyatta University of Agriculture and Technology
+            (JKUAT).
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <div class="container">
+
+      <div class="section-number">
+        05 — CONTACT
+      </div>
+
+      <h2>
+        Have A Story?<br>
+        Let's Create It.
+      </h2>
+
+      <p>
+        For journalism, photography, videography, editing,
+        digital content and creative collaborations, get in touch.
+      </p>
+
+      <div class="contact-links">
+
+        <!-- Replace these with your actual details -->
+
+        <a href="mailto:YOUR-EMAIL@example.com"
+           class="contact-link">
+          Email Me
+        </a>
+
+        <a href="https://wa.me/YOURNUMBER"
+           class="contact-link">
+          WhatsApp
+        </a>
+
+        <a href="#"
+           class="contact-link">
+          Instagram
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-container">
+
+      <div>
+        © 2026 Raphael Kasimbi. All Rights Reserved.
+      </div>
+
+      <div>
+        Journalist • Videographer • Photographer
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
